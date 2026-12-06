@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group 5 student profile page for Web Programming 1 at KCGI.">
+  <title>Group 5 | Web Programming 1 | KCGI</title>
+  <style>
+    :root {
+      --navy: #14243a;
+      --navy-soft: #203852;
+      --teal: #087f8c;
+      --teal-dark: #066570;
+      --teal-pale: #e8f5f6;
+      --page: #f4f7fb;
+      --surface: #ffffff;
+      --text: #263548;
+      --muted: #64748b;
+      --line: #dce4ec;
+      --shadow: 0 12px 32px rgba(20, 36, 58, .08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--page);
+      line-height: 1.7;
+    }
+    a { color: var(--teal-dark); }
+    a:focus-visible {
+      outline: 3px solid #f4b942;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 24px 68px;
+      color: #fff;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(27, 174, 184, .25), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(66, 132, 178, .22), transparent 30%),
+        linear-gradient(135deg, var(--navy), var(--navy-soft));
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      right: -100px;
+      top: -145px;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      color: #c9f1f2;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 17px auto 0;
+      color: #d3deea;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(20,36,58,.05);
+      backdrop-filter: blur(12px);
+    }
+    .site-nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .site-nav a:hover { color: #fff; background: var(--teal); }
+
+    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 52px 0 28px; }
+    section { margin-bottom: 58px; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading .kicker {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--teal);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+    .section-intro { max-width: 760px; margin: 10px 0 0; color: var(--muted); }
+
+    .panel {
+      padding: clamp(22px, 4vw, 34px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .overview-copy { margin: 0 0 24px; font-size: 1.03rem; }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .detail {
+      padding: 15px 17px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .detail strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .detail span { color: var(--navy); font-weight: 650; }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .member-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 23px;
+      background: linear-gradient(120deg, #f0f8fa, #f7f9fc);
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-img, .avatar {
+      display: grid;
+      flex: 0 0 88px;
+      width: 88px;
+      height: 88px;
+      place-items: center;
+      object-fit: cover;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(8,127,140,.35);
+    }
+    .avatar {
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--navy-soft));
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .member-top h3 { margin: 0 0 3px; color: var(--navy); font-size: 1.12rem; line-height: 1.35; }
+    .student-id { margin: 0; color: var(--muted); font-size: .88rem; }
+    .member-content { padding: 22px 23px 24px; }
+    .profile-item { margin-bottom: 18px; }
+    .profile-item:last-child { margin-bottom: 0; }
+    .profile-item h4 {
+      margin: 0 0 6px;
+      color: var(--teal-dark);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .profile-item p { margin: 0; }
+    .profile-item ul, .profile-item ol { margin: 5px 0 0; padding-left: 20px; }
+    .profile-item li { margin: 4px 0; }
+    .profile-item a { overflow-wrap: anywhere; }
+
+    .media-list { display: grid; gap: 16px; }
+    .media-card {
+      display: grid;
+      grid-template-columns: minmax(180px, .7fr) minmax(0, 1.7fr);
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .media-card h3 { margin: 0 0 5px; color: var(--navy); font-size: 1rem; }
+    .media-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    iframe, video, audio {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #e9eef4;
+    }
+    iframe { min-height: 220px; }
+    video { max-height: 300px; }
+    audio { padding: 8px; }
+
+    .location-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .location-info { padding: 22px 25px; }
+    .location-info h3 { margin: 0 0 4px; color: var(--navy); }
+    .location-info p { margin: 0; color: var(--muted); }
+    .map-frame { width: 100%; min-height: 350px; border: 0; border-radius: 0; }
+
+    footer {
+      margin-top: 35px;
+      padding: 28px 20px;
+      color: #c5d1df;
+      text-align: center;
+      background: var(--navy);
+    }
+    footer p { margin: 0; }
+    footer strong { color: #fff; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 58px 20px 52px; }
+      main { width: min(100% - 28px, 600px); padding-top: 36px; }
+      .member-grid { grid-template-columns: 1fr; }
+      .media-card { grid-template-columns: 1fr; }
+      .media-card iframe { min-height: 210px; }
+    }
+    @media (max-width: 480px) {
+      .site-nav { gap: 2px; padding: 8px; }
+      .site-nav a { padding: 7px 9px; font-size: .82rem; }
+      .details-grid { grid-template-columns: 1fr; }
+      .member-top { align-items: flex-start; padding: 18px; }
+      .profile-img, .avatar { flex-basis: 70px; width: 70px; height: 70px; }
+      .member-content { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">KCGI · Web Programming 1</span>
+      <h1>Group 5</h1>
+      <p>Student Profiles &amp; Collaborative Project Showcase<br>
+        Kyoto College of Graduate Studies for Informatics, Japan</p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#about">Project Overview</a>
+    <a href="#members">Our Members</a>
+    <a href="#media">Media Showcase</a>
+    <a href="#location">Campus Location</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="section-heading">
+        <span class="kicker">Introduction</span>
+        <h2>Project Overview</h2>
+        <p class="section-intro">An introduction to our team and the work completed for Web Programming 1.</p>
+      </div>
+      <div class="panel">
+        <p class="overview-copy">
+          Welcome to the official profile page of <strong>Group 5</strong>, created as part of the
+          <em>Web Programming 1</em> course at KCGI. This collaborative project demonstrates our
+          understanding of HTML structure, CSS styling, tables, embedded media, and responsive page layout.
+        </p>
+        <div class="details-grid">
+          <div class="detail"><strong>Course</strong><span>Web Programming 1 (e1)</span></div>
+          <div class="detail"><strong>Instructor</strong><span>Mr. Pariyar Amit</span></div>
+          <div class="detail"><strong>Assignment</strong><span>Group Profile Page</span></div>
+          <div class="detail"><strong>Due Date</strong><span>12/04/2026</span></div>
+          <div class="detail"><strong>Technologies</strong><span>HTML5, CSS, GitHub Pages</span></div>
+          <div class="detail"><strong>Team</strong><span>Group 5</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="members">
+      <div class="section-heading">
+        <span class="kicker">The People Behind the Project</span>
+        <h2>Group Members</h2>
+        <p class="section-intro">Meet the members of Group 5 and learn about their academic backgrounds, experience, and interests.</p>
+      </div>
+
+      <div class="member-grid">
+        <article class="member-card">
+          <div class="member-top">
+            <img class="profile-img" src="img/arif.jpg" alt="Rahman Md Arifur">
+            <div>
+              <h3>Rahman Md Arifur</h3>
+              <p class="student-id"><strong>Student ID:</strong> M26W7671</p>
+            </div>
+          </div>
+          <div class="member-content">
+            <div class="profile-item">
+              <h4>Biography</h4>
+              <p>Dedicated and diligent graduate student at KCGI specializing in Space Science and IT. Background in Mechanical Engineering with experience in utility management and operations. Eager to expand expertise in IT and web development.</p>
+            </div>
+            <div class="profile-item">
+              <h4>Education</h4>
+              <ol>
+                <li><strong>M.Sc. in Space Science and IT</strong> – Kyoto College of Graduate Studies for Informatics, Japan (Ongoing)</li>
+                <li><strong>B.Sc. in Mechanical Engineering</strong> – University of Creative Technology, Chittagong (2023)</li>
+                <li><strong>Diploma in Mechanical Technology</strong> – Shamoly Ideal Polytechnic Institute (2019)</li>
+              </ol>
+            </div>
+            <div class="profile-item">
+              <h4>Work Experience</h4>
+              <ul>
+                <li><strong>Sub-Assistant Engineer (Utility)</strong> – Akij Ceramics Limited (2025–2026)</li>
+                <li>Managed plant utility operations, routine maintenance, and mechanical system troubleshooting.</li>
+              </ul>
+            </div>
+            <div class="profile-item"><h4>Interests</h4><p>Japanese movies, language learning, AI and automation, and classical fusion music.</p></div>
+            <div class="profile-item"><h4>Contact</h4><p>Kyoto, Japan · <a href="mailto:mdarif.edu.jp@gmail.com">mdarif.edu.jp@gmail.com</a></p></div>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-top">
+           <img class="profile-img" src="img/sifat.jpeg" alt="Portrait of Zayed Hasan Sifat">
+            <div>
+              <h3>Zayed Hasan Sifat</h3>
+              <p class="student-id"><strong>Student ID:</strong> M26W7580</p>
+            </div>
+          </div>
+          <div class="member-content">
+            <div class="profile-item">
+              <h4>Biography</h4>
+              <p>Graduate with a background in Tourism and Hospitality Management, now pursuing graduate IT studies at KCGI. Strong interpersonal, communication, and management skills with experience in guest service and administration.</p>
+            </div>
+            <div class="profile-item">
+              <h4>Education</h4>
+              <ol>
+                <li><strong>Master's Student</strong> – Kyoto College of Graduate Studies for Informatics (Ongoing)</li>
+                <li><strong>Bachelor of Arts in Tourism &amp; Hospitality Management</strong> – IUBAT (2024)</li>
+                <li><strong>Higher Secondary Certificate (HSC)</strong> – Rafiqul Islam School &amp; College (2019)</li>
+              </ol>
+            </div>
+            <div class="profile-item">
+              <h4>Work Experience</h4>
+              <ul>
+                <li><strong>Front Office Executive (GSA)</strong> – Best Western Plus Maya (May 2024–Oct 2024)</li>
+                <li><strong>Front Office Executive (GSA)</strong> – Hotel Royal Inn (Jan 2023–Dec 2023)</li>
+              </ul>
+            </div>
+            <div class="profile-item"><h4>Interests</h4><p>Sports, volunteering, travelling, and networking.</p></div>
+            <div class="profile-item"><h4>Contact</h4><p>Kyoto, Japan · <a href="mailto:zayedsifat44@gmail.com">zayedsifat44@gmail.com</a></p></div>
+          </div>
+        </article>
+
+
+<article class="member-card">
+  <div class="member-top">
+    <img class="profile-img" src="img/sohan.jpeg" alt="Shohan Perera">
+	</div>
+
+    <div>
+      <h3>Halawathage Shohan Pradeeptha Angelo Perera</h3>
+      <p class="student-id"><strong>Student ID:</strong> M26W7619</p>
+  </div>
+  <div class="member-content">
+    <div class="profile-item">
+      <h4>Biography</h4>
+      <p>Mechatronic Engineer and Master's student in Space Science and IT at KCGI, with experience in mechanical, electrical, and electronic engineering projects.</p>
+    </div>
+    <div class="profile-item">
+      <h4>Education</h4>
+      <ol>
+        <li><strong>M.S. in Space Science and IT</strong> – KCGI, Japan (Ongoing)</li>
+        <li><strong>B.Sc. in Mechatronic Engineering</strong> – NSBM Green University, Sri Lanka</li>
+      </ol>
+    </div>
+    <div class="profile-item">
+      <h4>Work Experience</h4>
+      <ul>
+        <li>Engineering Trainee – HiTech Solutions Pvt Ltd, Sri Lanka.</li>
+        <li>Engineering Intern – Brandix Fast Fashion Pvt Ltd, Sri Lanka.</li>
+      </ul>
+    </div>
+    <div class="profile-item">
+      <h4>Interests</h4>
+      <p>Engineering projects, CAD design, automation, and machinery maintenance.</p>
+    </div>
+    <div class="profile-item">
+      <h4>Location</h4>
+      <p>Kyoto, Japan</p>
+    </div>
+  </div>
+</article>
+
+
+
+
+
+    <section id="media">
+      <div class="section-heading">
+        <span class="kicker">Project Highlights</span>
+        <h2>Media Showcase</h2>
+        <p class="section-intro">A collection of embedded media elements demonstrating multimedia integration in HTML.</p>
+      </div>
+      <div class="media-list">
+        <article class="media-card">
+          <div><h3>YouTube Project Video</h3><p>Embedded video using the HTML iframe element.</p></div>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/uof_zYxtnp0?si=rfI0GGeRAjpBWefZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+		  title="Project introduction video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </article>
+        <article class="media-card">
+          <div><h3>Local Video</h3></div>
+          <video controls preload="metadata" poster="images/arif.jpg">
+            <source src="6096-188704568.mp4" type="video/mp4">
+
+          </video>
+        </article>
+		
+		
+        <article class="media-card">
+  <div><h3>Local Audio</h3></div>
+  <audio controls loop preload="metadata">
+    <source src="audioginodada.mp3.mp3" type="audio/mpeg">
+    
+  </audio>
+</article>
+
+         
+        </article>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="section-heading">
+        <span class="kicker">Find Our Campus</span>
+        <h2>Campus Location</h2>
+        <p class="section-intro">The location of Kyoto College of Graduate Studies for Informatics.</p>
+      </div>
+      <div class="location-card">
+        <div class="location-info">
+          <h3>Kyoto College of Graduate Studies for Informatics (KCGI)</h3>
+          <p>Hyakumanben Campus · Kyoto, Japan</p>
+        </div>
+        <iframe class="map-frame" src="https://www.google.com/maps?q=Kyoto+College+of+Graduate+Studies+for+Informatics&amp;output=embed" title="Map showing Kyoto College of Graduate Studies for Informatics" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Group 5</strong> · Web Programming 1 · Kyoto College of Graduate Studies for Informatics</p>
+    <p>© 2026 Group 5. Academic project showcase.</p>
+  </footer>
+</body>
+</html>
